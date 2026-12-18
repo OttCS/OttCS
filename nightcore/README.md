@@ -1,14 +1,8 @@
-<h1>What if Audiophiles cared about Nightcore?</h1>
-    <p>This is a funny thought I had that sent me down a crazy rabbit-hole of digital audio specification, manual hex
-        editing, and more. Here, I'm just documenting the final product, without too much of the trials and
-        tribulations.
-    </p>
-    <h2>What is Nightcore?</h2>
-    <p>Great question! If you don't know, this entire read is going to seem extremely weird and pointless, but let's
-        give it a rundown anyway. Nightcore is a genre of music edits that is primarily focused on speeding up (and
-        raising the pitch) of another song. <a href="https://en.wikipedia.org/wiki/Nightcore">This Wikipedia article</a>
-        goes through the history of the genre, which is interesting even as somebody who grew up with this. In summary:
-        music is sped up which increases the pitch. Both the speed increase and pitch shift are desired.</p>
+# What if Audiophiles cared about Nightcore?
+This is a funny thought I had that sent me down a crazy rabbit-hole of digital audio specification, manual hex editing, and more. Here, I'm just documenting the final product, without too much of the trials and tribulations.
+
+## What is Nightcore?
+Great question! If you don't know, this entire read is going to seem extremely weird and pointless, but let's give it a rundown anyway. Nightcore is a genre of music edits that is primarily focused on speeding up (and raising the pitch) of another song. <a href="https://en.wikipedia.org/wiki/Nightcore">This Wikipedia article</a> goes through the history of the genre, which is interesting even as somebody who grew up with this. In summary: music is sped up which increases the pitch. Both the speed increase and pitch shift are desired.
     <h2>So what's the problem here?</h2>
     <p><strong>There isn't a problem here!</strong> Nightcore is made for fun, to be listened to for fun. Audiophiles as
         a concept generally tend to hyperfixate on technical aspects of hardware and software, to the point at which the
@@ -30,12 +24,12 @@ If you've ever used a record player, you'll know that making the record spin fas
     <p>I just had to edit the value to be 25% faster to match the version on Youtube, for a sample rate of 55125:</p>
 <img src="55125.avif">
 
-...and presto! The song is now sped up and pitch shifted, without losing ANY data! We've made an actually <strong>lossless</strong> transformation! Here's the spectrogram for it, which you can see looks IDENTICAL to the original, except the frequency axis is now scaled past 26kHz:
+...and presto! The song is now sped up and pitch shifted, without losing ANY data! We've made an actually <strong>lossless</strong> transformation! Here's the spectrogram for it:
 
 <img src="truth.avif">
 <pre>~55.1kHz WAV</pre>
 
-Now we just sit back and enjoy the beautiful...
+As you can see, it looks IDENTICAL to the original, except the frequency axis is now scaled past 26kHz, and the time axis has been shortened by about 40 seconds. Now we just sit back and enjoy the beautiful...
 
 ## Hey, why is it clicking and jittering?
 Unfortunately, arbitrary samplerates (like the one we just made) aren't often handled right by software, and we have to perform another step: a <strong>resampling</strong> to make the file easily playable. After a lot of research, I stumbled upon <a href="https://en.wikipedia.org/wiki/SoX">Sound eXchange</a>, which is widely hortened to SoX. This is a FASCINATING piece of software, which is inspired by <a
