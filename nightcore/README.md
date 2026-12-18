@@ -43,22 +43,20 @@
             href="https://ldesoras.fr/doc/articles/resampler-en.pdf">Laurent De Soras' paper 'The Quest For The Perfect
             Resampler'</a>. With <a href="https://codeberg.org/sox_ng/sox_ng2">the latest update</a>, the internal
         processing has been EVEN FURTHER improved, and support for more audio formats has been added.</p>
-    <p>I'm keeping the sped-up version in WAV format for listening via SoX's <code>play</code> command, but for creating
-        a version to share, I match the maximum/native specs of the platform I'm sharing on so no further processing is
-        done. Below is the highest precision and quality resampling possible in SoX, stored in a 124kb/s Opus file.</p>
+I'm keeping the sped-up version in WAV format for listening via SoX's <code>play</code> command, but for creating a version to share, I match the maximum/native specs of the platform I'm sharing on so no further processing is done. Below is the highest precision and quality resampling possible in SoX, stored in a 124kb/s Opus file.
+
 <img src="perfect.avif">
     <pre>Next-to-pure transformation, but then compressed to 124kb/s</pre>
     <audio src="/nightcore/PERFECT - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
         tag...</audio>
-    <p>Despite ALL of the gains from this process, it's only a fair comparison that it should be matched to the YouTube
-        specs. Below is the source rip of the Youtube version, as well as its spectrogram.</p>
+
+With this version, detail is fully retained across the full 20Hz to 20kHz band, where the Opus format cuts off explicitly at 20kHz. Despite ALL of the gains from this process, the only fair comparison that can be made would be limited to YouTube specs. Below is the source rip of the Youtube version, as well as its spectrogram.
+
 <img src="youtube.avif">
     <pre>Youtube-sourced, at 124kb/s</pre>
     <audio src="/nightcore/YOUTUBE - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
         tag...</audio>
-    <h2>Conclusion: It could be worth it...?</h2>
-    <p>The spectrograms bear out the same thing you can probably hear in the examples. The high end has a lot more
-        detail (in the 16kHz to 20kHz range), but at the exact same samplerate the rest of the detail below 16kHz is
-        fairly close. The real advantage of this would be in applications that support a higher bitrate or for personal,
-        offline listening. Everybody can do their own ABX tests to see at what rates they can detect missing detail, and
-        tailoring this approach for yourself would largely be the point.</p>
+
+The youtube version has a VERY distinct cutoff at 16kHz, which can be heard by the lack of sparkle and transience.
+## Conclusion: It could be worth it...?
+The spectrograms bear out the same thing you can probably hear in the examples. The next-to-pure version has an actual high end above 16kHz, but when limited to the same specs as YouTube, the rest of the detail below 16kHz is fairly close. The real advantage of this would be in applications that support a higher bitrate or for personal, offline listening in a non-opus format (Vorbis, AAC, etc). Everybody can do their own ABX tests to see at what rates they can detect missing detail, and tailoring this approach for yourself would largely be the point.
