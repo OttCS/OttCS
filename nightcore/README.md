@@ -46,7 +46,7 @@ I'm keeping the sped-up version in WAV format for listening via SoX's <code>play
 
 <img src="hyper.avif">
 <pre>Sox-Generated 48kHz, 470kbps OGG Vorbis</pre>
-<audio src="HYPER-Nightcore-BadBoy.ogg" controls>Your browser doesn't support the audio tag...</audio>
+<audio src="/nightcore/HYPER-Nightcore-BadBoy.ogg" controls>Your browser doesn't support the audio tag...</audio>
 
 As you can see, Vorbis has some loss, but at a bitrate this high it's generally constrained to above 20kHz. This codec still preserves detail well above the audible band, which doesn't add much to the listening experience.
 
