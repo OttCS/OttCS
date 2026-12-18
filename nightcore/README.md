@@ -64,6 +64,6 @@ With this version, detail is fully retained across the full 20Hz to 20kHz band, 
     <audio src="/nightcore/YOUTUBE - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
         tag...</audio>
 
-The youtube version has a VERY distinct cutoff at 16kHz, which can be heard by the lack of sparkle and transience. (I suspect this is due to MP3 being used at some point during that version's production chain, as the cutoff looks VERY characteristic of the format.)
+The youtube version has a VERY distinct cutoff at 16kHz, which can be heard by the lack of sparkle and transience. (I suspect this is due to MP3 being used at some point during that version's production chain, as the cutoff looks VERY characteristic of the format.) Also, in a couple places I can pick out that the vocals aren't as smooth as the next-to-pure version I made. Just little things.
 ## Conclusion: It could be worth it...?
 The spectrograms demonstrate the same thing you can probably hear in the examples. The next-to pure version has more detail, but mostly in the high end above 16kHz. The real use case of this approach would be for personal, offline listening. Everybody can do their own ABX tests to see at what rates they can detect missing detail, and tailoring this approach for yourself would largely be the point.
