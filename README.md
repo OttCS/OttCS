@@ -1,13 +1,16 @@
-# OttCS
-[Projects](projects/README.md)
-
 Why not reinvent the wheel from time to time? 
 
 - TTRPG enjoyer
   - Creator/maintainer of the beginner-friendly [SOLAS](https://github.com/OttCS/SOLAS) system
   - I also fixed up new character creation in DnD, called [Portable DnD](https://github.com/OttCS/Portable-DnD)
 
-## Cool YouTube Videos
+# My Little Blog Article Things
+
+- [Nightcore Audiophile](nightcore/README.md) - 2026.12.17
+
+## Cool YouTube Videos - Not Mine
+**I just think they're cool**
+
 **How Does Mirror's Edge Still Look This Good?** 
 [https://www.youtube.com/embed/2TNSaEJHBrQ](https://www.youtube.com/embed/2TNSaEJHBrQ)
 
