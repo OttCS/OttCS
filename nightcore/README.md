@@ -1,0 +1,67 @@
+<h1>What if Audiophiles cared about Nightcore?</h1>
+    <p>This is a funny thought I had that sent me down a crazy rabbit-hole of digital audio specification, manual hex
+        editing, and more. Here, I'm just documenting the final product, without too much of the trials and
+        tribulations.
+    </p>
+    <h2>What is Nightcore?</h2>
+    <p>Great question! If you don't know, this entire read is going to seem extremely weird and pointless, but let's
+        give it a rundown anyway. Nightcore is a genre of music edits that is primarily focused on speeding up (and
+        raising the pitch) of another song. <a href="https://en.wikipedia.org/wiki/Nightcore">This Wikipedia article</a>
+        goes through the history of the genre, which is interesting even as somebody who grew up with this. In summary:
+        music is sped up which increases the pitch. Both the speed increase and pitch shift are desired.</p>
+    <h2>So what's the problem here?</h2>
+    <p><strong>There isn't a problem here!</strong> Nightcore is made for fun, to be listened to for fun. Audiophiles as
+        a concept generally tend to hyperfixate on technical aspects of hardware and software, to the point at which the
+        music that's being listened to is no longer the point. But this spawned an interesting idea - what if someone
+        cared so deeply about audio purity, about appreciating as much detail as possible, while fully rejecting the
+        artist's musical vision? And thus, the <strong>Nightcore Audiophile</strong> was born!</p>
+    <p>Our goal here should be targeting the cleanest transformation of the original song to an existing nightcore
+        version. For this, we'll be using the eternal banger, <a href="https://youtu.be/JMLpKnEsTP4">Bad Boy by
+            Cascada</a>. This has a very popular Nightcore version, which can be listened to and enjoyed <a
+            href="https://youtu.be/cmlCuzn_mqI">here</a>!</p>
+    <h2>A Clean Source</h2>
+    <p>This step isn't too crazy: get ahold of the best quality version of the song as possible. I have an official CD
+        quality version of the song, so we've got this in the bag. This file records samples at 16 bit (65,535 distinct
+        intensities) at <a href="https://en.wikipedia.org/wiki/44,100_Hz">44.1kHz</a> (44,100 samples per second,
+        referred to from here on out as a sampling rate).</p>
+    <h2>Speeding it up/Shifting the pitch</h2>
+    <p>If you've ever used a record player, you'll know that making the record spin faster raises the speed and pitch at
+        the same time. The easiest way to ensure this is done without losing any information is taking the audio file
+        and manually adjusting the sample rate in it. My file is in the WAVE format, and so the sample rate (44100) is
+        stored in the header:</p>
+![[header.avif]]
+    <p>I just had to edit the value to be 25% faster to match the version on Youtube, for a sample rate of 55125:</p>
+![[55125.avif]]
+    <p>...and presto! The song is now sped up and pitch shifted, without losing ANY data! We've made an actually
+        <strong>lossless</strong> transformation, now we get to listen and enjoy...
+    </p>
+    <h2>Hey, why is it clicking and jittering?</h2>
+    <p>Unfortunately, arbitrary samplerates (like the one we just made) aren't often handled right by software, and we
+        have to perform another step: a <strong>resampling</strong> to make the file easily playable. After a lot of
+        research, I stumbled upon <a href="https://en.wikipedia.org/wiki/SoX">Sound eXchange</a>, which is widely
+        shortened to SoX. This is a FASCINATING piece of software, which is inspired by <a
+            href="https://ldesoras.fr/doc/articles/resampler-en.pdf">Laurent De Soras' paper 'The Quest For The Perfect
+            Resampler'</a>. With <a href="https://codeberg.org/sox_ng/sox_ng2">the latest update</a>, the internal
+        processing has been EVEN FURTHER improved, and support for more audio formats has been added.</p>
+    <p>I'm keeping the sped-up version in WAV format for listening via SoX's <code>play</code> command, but for creating
+        a version to share, I match the maximum/native specs of the platform I'm sharing on so no further processing is
+        done. Below is the highest precision and quality resampling possible in SoX, stored in a 124kb/s Opus file.</p>
+![[perfect.avif]]
+    <pre>Next-to-pure transformation, but then compressed to 124kb/s</pre>
+    <audio src="/nightcore/PERFECT - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
+        tag...</audio>
+    <p>Despite ALL of the gains from this process, it's only a fair comparison that it should be matched to the YouTube
+        specs. Below is the source rip of the Youtube version, as well as its spectrogram.</p>
+![[youtube.avif]]
+    <pre>Youtube-sourced, at 124kb/s</pre>
+    <audio src="/nightcore/YOUTUBE - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
+        tag...</audio>
+    <h2>Conclusion: It could be worth it...?</h2>
+    <p>The spectrograms bear out the same thing you can probably hear in the examples. The high end has a lot more
+        detail (in the 16kHz to 20kHz range), but at the exact same samplerate the rest of the detail below 16kHz is
+        fairly close. The real advantage of this would be in applications that support a higher bitrate or for personal,
+        offline listening. Everybody can do their own ABX tests to see at what rates they can detect missing detail, and
+        tailoring this approach for yourself would largely be the point.</p>
+</body>
+
+</html>
