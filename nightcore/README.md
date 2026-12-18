@@ -29,9 +29,9 @@
         the same time. The easiest way to ensure this is done without losing any information is taking the audio file
         and manually adjusting the sample rate in it. My file is in the WAVE format, and so the sample rate (44100) is
         stored in the header:</p>
-![[header.avif]]
+<img src="header.avif">
     <p>I just had to edit the value to be 25% faster to match the version on Youtube, for a sample rate of 55125:</p>
-![[55125.avif]]
+<img src="55125.avif">
     <p>...and presto! The song is now sped up and pitch shifted, without losing ANY data! We've made an actually
         <strong>lossless</strong> transformation, now we get to listen and enjoy...
     </p>
@@ -46,13 +46,13 @@
     <p>I'm keeping the sped-up version in WAV format for listening via SoX's <code>play</code> command, but for creating
         a version to share, I match the maximum/native specs of the platform I'm sharing on so no further processing is
         done. Below is the highest precision and quality resampling possible in SoX, stored in a 124kb/s Opus file.</p>
-![[perfect.avif]]
+<img src="perfect.avif">
     <pre>Next-to-pure transformation, but then compressed to 124kb/s</pre>
     <audio src="/nightcore/PERFECT - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
         tag...</audio>
     <p>Despite ALL of the gains from this process, it's only a fair comparison that it should be matched to the YouTube
         specs. Below is the source rip of the Youtube version, as well as its spectrogram.</p>
-![[youtube.avif]]
+<img src="youtube.avif">
     <pre>Youtube-sourced, at 124kb/s</pre>
     <audio src="/nightcore/YOUTUBE - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
         tag...</audio>
@@ -62,6 +62,3 @@
         fairly close. The real advantage of this would be in applications that support a higher bitrate or for personal,
         offline listening. Everybody can do their own ABX tests to see at what rates they can detect missing detail, and
         tailoring this approach for yourself would largely be the point.</p>
-</body>
-
-</html>
