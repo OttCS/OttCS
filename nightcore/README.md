@@ -25,7 +25,8 @@ I just had to edit the value to be 25% faster to match the version on Youtube, f
 ...and presto! The song is now sped up and pitch shifted, without losing ANY data! We've made an actually <strong>lossless</strong> transformation! Here's the spectrogram for it:
 
 <img src="truth.avif">
-`~55.1kHz WAV</pre>`
+<code>~55.1kHz WAV</code>
+
 As you can see, it looks IDENTICAL to the original, except the frequency axis is now scaled past 26kHz, and the time axis has been shortened by about 40 seconds. Now we just sit back and enjoy the beautiful...
 
 ## Hey, why is it clicking and jittering when I play it?
@@ -34,17 +35,17 @@ Unfortunately, arbitrary samplerates (like the one we just made) aren't often ha
             Resampler'</a>. With <a href="https://codeberg.org/sox_ng/sox_ng2">the latest update</a>, the internal processing has been EVEN FURTHER improved, and support for more audio formats has been added.
 
 The command I'm using looks like this:
-`$ sox_ng2 --cpu-reference -G src.wav -C 10 out.ogg rate -z -L 48000`
+<code>$ sox_ng2 --cpu-reference -G src.wav -C 10 out.ogg rate -z -L 48000</code>
 
-- `--cpu-reference` has the internal processing run using double-double precision
-- `-G` provides a guard, meaning that in the event that resampling produces an amplitude above the noise limit, it adds headroom to avoid clipping
-- `-C 10` indicates max complexity, which targets a ~500kbps bitrate
-- `rate -z -L 4800` indicates the resample to 48kHz using linear phase at 96bit precision
+- <code>--cpu-reference</code> has the internal processing run using double-double precision
+- <code>-G</code> provides a guard, meaning that in the event that resampling produces an amplitude above the noise limit, it adds headroom to avoid clipping
+- <code>-C 10</code> indicates max complexity, which targets a ~500kbps bitrate
+- <code>rate -z -L 4800</code> indicates the resample to 48kHz using linear phase at 96bit precision
 
 I'm keeping the sped-up version in WAV format for listening via SoX's <code>play</code> command locally, but for creating a version to share, I've had sox create an absurdly high quality Vorbis version (8.6MiB), which you can see the spectrogram for below:
 
 <img src="hyper.avif">
-`Sox-Generated 48kHz, 470kbps OGG Vorbis`
+<code>Sox-Generated 48kHz, 470kbps OGG Vorbis</code>
 <audio src="/nightcore/HYPER-Nightcore-BadBoy.ogg" controls>Your browser doesn't support the audio tag...</audio>
 
 As you can see, Vorbis has some loss, but at a bitrate this high it's generally constrained to above 20kHz. This codec still preserves detail well above the audible band, which doesn't add much to the listening experience.
@@ -52,18 +53,18 @@ As you can see, Vorbis has some loss, but at a bitrate this high it's generally 
 ## A Fair Comparison
 For a fair comparison to the YouTube version, I made a version that matches the maximum/native specs of said platform. Below is the highest precision and quality resampling possible in SoX, stored in a 124kb/s Opus file (2.3 MiB):
 
-`$ sox_ng2 --cpu-reference -G src.wav -C 124 out.opus rate -z -L 48000`
+<code>$ sox_ng2 --cpu-reference -G src.wav -C 124 out.opus rate -z -L 48000</code>
 
 ...where `-C 124` limits the bitrate to 124kbps
 
 <img src="perfect.avif">
-`SoX-generated 48kHz, 124kbps Opus`
+<code>SoX-generated 48kHz, 124kbps Opus</code>
 <audio src="/nightcore/PERFECT - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio tag...</audio>
 
 With this version, detail is fully retained across the full 20Hz to 20kHz band, where the Opus format cuts off explicitly at 20kHz. Despite ALL of the gains from this process, the only fair comparison that can be made is one where it is limited to YouTube's specs. Below is the source rip of the Youtube version (2.3 MiB), as well as its spectrogram.
 
 <img src="youtube.avif">
-`Youtube-sourced, 124kbps Opus`
+<code>Youtube-sourced, 124kbps Opus</code>
     <audio src="/nightcore/YOUTUBE - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
         tag...</audio>
 
