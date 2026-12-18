@@ -1,15 +1,18 @@
 # OttCS
-[Random Writings](blog/README.md) - [Projects](projects/README.md) - [Portfolio/Resume](portfolio/README.md)
+[Projects](projects/README.md)
 
-Why not reinvent the wheel from time to time? Let's make "high performance" software in-browser, and have fun doing it.
-
-## What I do
-
-- Director and Programmer for [Zephyr Studios](https://zephyrstudios.pages.dev/)
-  - Project lead for [ZephyrJS](https://github.com/ZephyrStudio/ZephyrJS/)
+Why not reinvent the wheel from time to time? 
 
 - TTRPG enjoyer
   - Creator/maintainer of the beginner-friendly [SOLAS](https://github.com/OttCS/SOLAS) system
   - I also fixed up new character creation in DnD, called [Portable DnD](https://github.com/OttCS/Portable-DnD)
 
-- I have a cool camera! Check out [my photography site](https://ottsaadah.pages.dev/)
+## Cool YouTube Videos
+**How Does Mirror's Edge Still Look This Good?** 
+[https://www.youtube.com/embed/2TNSaEJHBrQ](https://www.youtube.com/embed/2TNSaEJHBrQ)
+
+**Realistic shading with just one cheap trick**
+[https://www.youtube.com/watch?v=rIX-RsFFF4Y](https://www.youtube.com/watch?v=rIX-RsFFF4Y)
+
+**How is FLAC so good** 
+[https://youtu.be/roGtuW4pNac?si=xqUC86wUBcHBafYk](https://youtu.be/roGtuW4pNac?si=xqUC86wUBcHBafYk)
