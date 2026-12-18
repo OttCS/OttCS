@@ -20,43 +20,50 @@
             Cascada</a>. This has a very popular Nightcore version, which can be listened to and enjoyed <a
             href="https://youtu.be/cmlCuzn_mqI">here</a>!</p>
     <h2>A Clean Source</h2>
-    <p>This step isn't too crazy: get ahold of the best quality version of the song as possible. I have an official CD
-        quality version of the song, so we've got this in the bag. This file records samples at 16 bit (65,535 distinct
-        intensities) at <a href="https://en.wikipedia.org/wiki/44,100_Hz">44.1kHz</a> (44,100 samples per second,
-        referred to from here on out as a sampling rate).</p>
-    <h2>Speeding it up/Shifting the pitch</h2>
-    <p>If you've ever used a record player, you'll know that making the record spin faster raises the speed and pitch at
-        the same time. The easiest way to ensure this is done without losing any information is taking the audio file
-        and manually adjusting the sample rate in it. My file is in the WAVE format, and so the sample rate (44100) is
-        stored in the header:</p>
+This step isn't too crazy: get ahold of the best quality version of the song as possible. I have an official CD quality version of the song, so we've got this in the bag. This file records samples at 16 bit (65,535 distinct intensities) at <a href="https://en.wikipedia.org/wiki/44,100_Hz">44.1kHz</a> (44,100 samples per second, referred to from here on out as a sampling rate). Below is a spectrogram of the source file, which goes up to 22.05kHz:
+
+<img src="badboy.avif">
+
+## Speeding it up/Shifting the pitch
+If you've ever used a record player, you'll know that making the record spin faster raises the speed and pitch at the same time. The easiest way to ensure this is done without losing any information is taking the audio file and manually adjusting the sample rate in it. My file is in the WAVE format, and so the sample rate (44100) is stored in the header:
 <img src="header.avif">
     <p>I just had to edit the value to be 25% faster to match the version on Youtube, for a sample rate of 55125:</p>
 <img src="55125.avif">
-    <p>...and presto! The song is now sped up and pitch shifted, without losing ANY data! We've made an actually
-        <strong>lossless</strong> transformation, now we get to listen and enjoy...
-    </p>
-    <h2>Hey, why is it clicking and jittering?</h2>
-    <p>Unfortunately, arbitrary samplerates (like the one we just made) aren't often handled right by software, and we
-        have to perform another step: a <strong>resampling</strong> to make the file easily playable. After a lot of
-        research, I stumbled upon <a href="https://en.wikipedia.org/wiki/SoX">Sound eXchange</a>, which is widely
-        shortened to SoX. This is a FASCINATING piece of software, which is inspired by <a
+
+...and presto! The song is now sped up and pitch shifted, without losing ANY data! We've made an actually <strong>lossless</strong> transformation! Here's the spectrogram for it, which you can see looks IDENTICAL to the original, except the frequency axis is now scaled past 26kHz:
+
+<img src="truth.avif">
+<pre>~55.1kHz WAV</pre>
+
+Now we just sit back and enjoy the beautiful...
+
+## Hey, why is it clicking and jittering?
+Unfortunately, arbitrary samplerates (like the one we just made) aren't often handled right by software, and we have to perform another step: a <strong>resampling</strong> to make the file easily playable. After a lot of research, I stumbled upon <a href="https://en.wikipedia.org/wiki/SoX">Sound eXchange</a>, which is widely hortened to SoX. This is a FASCINATING piece of software, which is inspired by <a
             href="https://ldesoras.fr/doc/articles/resampler-en.pdf">Laurent De Soras' paper 'The Quest For The Perfect
-            Resampler'</a>. With <a href="https://codeberg.org/sox_ng/sox_ng2">the latest update</a>, the internal
-        processing has been EVEN FURTHER improved, and support for more audio formats has been added.</p>
-I'm keeping the sped-up version in WAV format for listening via SoX's <code>play</code> command, but for creating a version to share, I match the maximum/native specs of the platform I'm sharing on so no further processing is done. Below is the highest precision and quality resampling possible in SoX, stored in a 124kb/s Opus file.
+            Resampler'</a>. With <a href="https://codeberg.org/sox_ng/sox_ng2">the latest update</a>, the internal processing has been EVEN FURTHER improved, and support for more audio formats has been added.
+
+I'm keeping the sped-up version in WAV format for listening via SoX's <code>play</code> command locally, but for creating a version to share, I've had sox create an absurdly high quality Vorbis version (8.6MiB), which you can see the spectrogram for below:
+
+<img src="hyper.avif">
+<pre>Sox-Generated 48kHz, 470kbps OGG Vorbis</pre>
+<audio src="/nightcore/HYPER-Nightcore-BadBoy.ogg" controls>Your browser doesn't support the audio tag...</audio>
+
+As you can see, Vorbis has some loss, but at a bitrate this high it's generally constrained to above 20kHz. This codec still preserves detail well above the audible band, which doesn't add much to the listening experience.
+
+## A Fair Comparison
+For a fair comparison to the YouTube version, I made a version that matches the maximum/native specs of said platform. Below is the highest precision and quality resampling possible in SoX, stored in a 124kb/s Opus file (2.3 MiB):
 
 <img src="perfect.avif">
-    <pre>Next-to-pure transformation, but then compressed to 124kb/s</pre>
-    <audio src="/nightcore/PERFECT - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
-        tag...</audio>
+<pre>SoX-generated 48kHz, 124kbps Opus</pre> 
+<audio src="/nightcore/PERFECT - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio tag...</audio>
 
-With this version, detail is fully retained across the full 20Hz to 20kHz band, where the Opus format cuts off explicitly at 20kHz. Despite ALL of the gains from this process, the only fair comparison that can be made would be limited to YouTube specs. Below is the source rip of the Youtube version, as well as its spectrogram.
+With this version, detail is fully retained across the full 20Hz to 20kHz band, where the Opus format cuts off explicitly at 20kHz. Despite ALL of the gains from this process, the only fair comparison that can be made is one where it is limited to YouTube's specs. Below is the source rip of the Youtube version (2.3 MiB), as well as its spectrogram.
 
 <img src="youtube.avif">
-    <pre>Youtube-sourced, at 124kb/s</pre>
+<pre>Youtube-sourced, 124kbps Opus</pre>
     <audio src="/nightcore/YOUTUBE - Nightcore - Bad Boy.opus" controls>Your browser doesn't support the audio
         tag...</audio>
 
-The youtube version has a VERY distinct cutoff at 16kHz, which can be heard by the lack of sparkle and transience.
+The youtube version has a VERY distinct cutoff at 16kHz, which can be heard by the lack of sparkle and transience. (I suspect this is due to MP3 being used at some point during that version's production chain, as the cutoff looks VERY characteristic of the format.)
 ## Conclusion: It could be worth it...?
-The spectrograms bear out the same thing you can probably hear in the examples. The next-to-pure version has an actual high end above 16kHz, but when limited to the same specs as YouTube, the rest of the detail below 16kHz is fairly close. The real advantage of this would be in applications that support a higher bitrate or for personal, offline listening in a non-opus format (Vorbis, AAC, etc). Everybody can do their own ABX tests to see at what rates they can detect missing detail, and tailoring this approach for yourself would largely be the point.
+The spectrograms demonstrate the same thing you can probably hear in the examples. The next-to pure version has more detail, but mostly in the high end above 16kHz. The real use case of this approach would be for personal, offline listening. Everybody can do their own ABX tests to see at what rates they can detect missing detail, and tailoring this approach for yourself would largely be the point.
